@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float-background 15s infinite ease-in-out;
+        }
+
+        @keyframes float-background {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+            text-align: center;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .love-message {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            font-weight: 400;
+        }
+
+        .delay-message {
+            font-size: 1em;
+            color: #ff1493;
+            font-style: italic;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            min-height: 25px;
+        }
+
+        .delay-message.show {
+            opacity: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding: 10px 24px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+            position: fixed;
+            transition: all 0.3s ease-out;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float-up 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1000px) rotate(360deg);
+            }
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 45px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.5);
+            z-index: 2000;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .celebration h2 {
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 15px;
+        }
+
+        .celebration p {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-hearts" id="bgHearts"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine? 😍</h1>
+        <p class="love-message">
+            "Every moment with you feels like magic. You make my heart skip a beat, 
+            and I can't imagine celebrating this day with anyone else but you. 💕"
+        </p>
+        <div class="buttons">
+            <button class="yes-btn" onclick="handleYes()">Yes 😍</button>
+            <button class="no-btn" id="noBtn" onmouseover="runAway()" ontouchstart="runAway()">No</button>
+        </div>
+        <p class="delay-message" id="delayMessage"></p>
+    </div>
+
+    <div class="hearts" id="hearts"></div>
+    <div class="celebration" id="celebration">
+        <h2>Yay! 💕</h2>
+        <p>You just made me the happiest person alive! 💖✨<br>Can't wait to spend Valentine's Day with you!</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+        const delayMessage = document.getElementById('delayMessage');
+        
+        const messages = [
+            "No 😅",
+            "Are you sure? 🥺",
+            "Really? 💭",
+            "Think again! 💔",
+            "Please! 🙏",
+            "Don't go! 😢",
+            "Come back! 💕",
+            "Why not? 😊",
+            "Noooo! 🏃",
+            "Yes? 😇"
+        ];
+
+        const delayMessages = [
+            "Still thinking? My heart is waiting for you... 💕",
+            "Every second without your answer feels like forever... 💗",
+            "You're the only one I want to celebrate with... 🌹",
+            "Time is ticking, but my love for you isn't... ⏰💖"
+        ];
+        
+        let messageIndex = 0;
+        let delayTimer;
+        let delayMessageIndex = 0;
+
+        // Create background hearts
+        function createBackgroundHearts() {
+            const bgHearts = document.getElementById('bgHearts');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+                bgHearts.appendChild(heart);
+            }
+        }
+
+        // Show delay message after 2 seconds
+        function startDelayTimer() {
+            clearTimeout(delayTimer);
+            delayTimer = setTimeout(() => {
+                delayMessage.textContent = delayMessages[delayMessageIndex];
+                delayMessage.classList.add('show');
+                delayMessageIndex = (delayMessageIndex + 1) % delayMessages.length;
+                
+                // Change message every 3 seconds
+                setInterval(() => {
+                    delayMessage.textContent = delayMessages[delayMessageIndex];
+                    delayMessageIndex = (delayMessageIndex + 1) % delayMessages.length;
+                }, 3000);
+            }, 2000);
+        }
+
+        function runAway() {
+            // Get current button dimensions
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            
+            // Calculate safe boundaries with padding
+            const padding = 20;
+            const maxX = window.innerWidth - buttonWidth - padding;
+            const maxY = window.innerHeight - buttonHeight - padding;
+            
+            // Generate random position within safe zone
+            const randomX = padding + Math.random() * (maxX - padding);
+            const randomY = padding + Math.random() * (maxY - padding);
+            
+            // Apply new position
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Change button text
+            messageIndex = (messageIndex + 1) % messages.length;
+            noBtn.textContent = messages[messageIndex];
+        }
+
+        function handleYes() {
+            clearTimeout(delayTimer);
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'block';
+            
+            // Create floating hearts
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Initialize no button position
+        window.onload = function() {
+            const yesBtn = document.querySelector('.yes-btn');
+            const yesBtnRect = yesBtn.getBoundingClientRect();
+            
+            noBtn.style.left = (yesBtnRect.right + 15) + 'px';
+            noBtn.style.top = yesBtnRect.top + 'px';
+            
+            // Create background hearts
+            createBackgroundHearts();
+            
+            // Start delay timer
+            startDelayTimer();
+        };
+    </script>
+</body>
+</html>
